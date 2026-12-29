@@ -96,11 +96,13 @@ The map and the figures count the code that this project decompiles: 1,185,964 o
 
 | What | Functions | Bytes | |
 |---|---|---|---|
-| Libraries that come with the tools: Sony's, the C library, GCC's | 828 | 169,328 | part of every PS2 game |
+| Libraries that come with the tools: Sony's, the C library, GCC's | 615 | 81,928 | part of every PS2 game |
 | RenderWare, with the libpng and zlib in it | 1746 | 543,908 | Criterion's library |
 | Without a name: the space between functions, and small pieces of the libraries |  | 2,068 |  |
 
 The programs for the vector units, 32,432 bytes, are here: 10 files in [`vu/`](vu), in the language of Sony's assembler. `python tools/vu.py check orig/SLES_518.13 vu` compares them with the original, and all are identical. The figures don't count them.
+
+More of the program's code is in [`named/`](named), compared by the functions' names alone, because it has no debug info or isn't the studio's: the C library (newlib 1.8.2) and GCC's own functions, not all of them. Of its 213 functions 167 match (42,724 bytes), with everything they refer to; 46 still differ. `python tools/named.py` compiles and compares them, and [`config/named.csv`](config/named.csv) lists each with its state. These are first versions; the names of types, members, parameters and of some files are ours. The figures don't count them. newlib and GCC's library are other people's work under their own licences: `named/newlib/COPYING.NEWLIB`, `named/newlib/COPYING.GCC` and the heads of the files.
 
 [`config/left_out.csv`](config/left_out.csv) names every function of it.
 
@@ -141,7 +143,7 @@ The compiler is used as it is. It cuts decimal constants off instead of rounding
 - 39 functions contain an empty test, or code that can't be reached, that this release's own instructions don't prove. An older release shows that they were there, and `config/older-tests.csv` lists them: see AGENTS.md, R17.
 - The game was never run for this project. What the comments say about screens and rules comes from reading the code.
 - There is no link step: functions are compared one by one, and no complete executable is built.
-- RenderWare, Sony's libraries and the C library are not part of the functions counted here.
+- RenderWare, Sony's libraries and the C library are not part of the functions counted here; `named/` has what is written of them.
 
 </details>
 <details>
