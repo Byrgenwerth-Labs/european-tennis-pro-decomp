@@ -1633,7 +1633,6 @@ address,size,name,file,what
 0x002A44E0,132,sceSdTransToIOP,,"Sony, C library, GCC"
 0x002A4568,16,sceSdCallBack,,"Sony, C library, GCC"
 0x002A4578,704,sceSdRemote,,"Sony, C library, GCC"
-0x002A4838,212,sceSdRemoteCallbackInit,,"Sony, C library, GCC"
 0x002A4910,100,_sdrCBThread,,RenderWare
 0x002A4978,156,_sdrCB,,RenderWare
 0x002A5DB0,40,DPRINT,,RenderWare
@@ -1755,7 +1754,6 @@ address,size,name,file,what
 0x002B8098,32,__deregister_frame,,"Sony, C library, GCC"
 0x002B8188,88,search_fdes,,"Sony, C library, GCC"
 0x002B8600,288,decode_stack_op,,"Sony, C library, GCC"
-0x002BBA38,148,memcmp,,RenderWare
 0x002BBACC,176,memcpy,,RenderWare
 0x002BBB7C,260,memmove,,RenderWare
 0x002BBC80,192,memset,,RenderWare
